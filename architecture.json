@@ -1,0 +1,68 @@
+{
+  "backbone": {
+    "freeze_bn_stats": false,
+    "freeze_bn_weights": false,
+    "model_name": "resnet50_gn",
+    "output_stride": 16,
+    "type": "ResNet"
+  },
+  "backbone_output_channels": 2048,
+  "heads": {
+    "bodypart": {
+      "criterion": {
+        "heatmap": {
+          "type": "WeightedMSECriterion",
+          "weight": 1.0
+        },
+        "locref": {
+          "type": "WeightedHuberCriterion",
+          "weight": 0.05
+        }
+      },
+      "heatmap_config": {
+        "channels": [
+          2048,
+          5
+        ],
+        "kernel_size": [
+          3
+        ],
+        "strides": [
+          2
+        ]
+      },
+      "locref_config": {
+        "channels": [
+          2048,
+          10
+        ],
+        "kernel_size": [
+          3
+        ],
+        "strides": [
+          2
+        ]
+      },
+      "predictor": {
+        "apply_sigmoid": false,
+        "clip_scores": true,
+        "location_refinement": true,
+        "locref_std": 7.2801,
+        "type": "HeatmapPredictor"
+      },
+      "target_generator": {
+        "generate_locref": true,
+        "gradient_masking": false,
+        "heatmap_mode": "KEYPOINT",
+        "locref_std": 7.2801,
+        "num_heatmaps": 5,
+        "pos_dist_thresh": 17,
+        "type": "HeatmapGaussianGenerator"
+      },
+      "type": "HeatmapHead",
+      "weight_init": "normal"
+    }
+  },
+  "neck": null,
+  "pose_model": null
+}
