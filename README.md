@@ -4,16 +4,12 @@
 The included detector locates the markers. Local image analysis finds their visible centers, and normalized cross-correlation (NCC) follows them through the recording. Processing runs locally without manual point placement.
 
 ## Quick start
-
-Use Python 3.12. Clone the repository or [download the ZIP](https://github.com/i-upri/SCI-marker-ROM/archive/refs/heads/main.zip) and extract it. The model weights are included.
-
 ```bash
 git clone https://github.com/i-upri/SCI-marker-ROM.git
 cd SCI-marker-ROM
 ```
 
 **1. Install the dependencies** from the project directory on macOS or Linux.
-
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
