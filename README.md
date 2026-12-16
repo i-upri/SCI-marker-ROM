@@ -1,11 +1,6 @@
 # SCI-marker-ROM
 
-**Python 3.12** · DeepLabCut 3 · PyTorch · OpenCV · Weights included
-
-[Quick start](#quick-start) · [Results](#reading-the-results) · [Method](#tracking-method) · [Training](docs/training.md) · [Limitations](#model-and-limitations)
-
 **SCI-marker-ROM** measures lower-limb range of motion (ROM) from a side-view video of one leg. Developed for spinal cord injury (SCI) research, it tracks five physical markers and exports hip, knee and ankle angles for each frame.
-
 The included detector locates the markers. Local image analysis finds their visible centers, and normalized cross-correlation (NCC) follows them through the recording. Processing runs locally without manual point placement.
 
 ## Quick start
